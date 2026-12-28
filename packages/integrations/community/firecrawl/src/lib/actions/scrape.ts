@@ -282,14 +282,18 @@ export const scrape = createAction({
     });
 
     const result = response.body;
-    await downloadAndSaveScreenshot(result.data, context);
+    if (result?.data) {
+      if (result.data.screenshot) {
+        await downloadAndSaveScreenshot(result.data, context);
+      }
 
-    // reorder the data object to put screenshot first, then user's selected format only
-    result.data = {
-      screenshot: result.data.screenshot,
-      [format]: result.data[format],
-      metadata: result.data.metadata
-    };
+      // reorder the data object to put screenshot first, then user's selected format only
+      result.data = {
+        screenshot: result.data.screenshot,
+        [format]: result.data[format],
+        metadata: result.data.metadata
+      };
+    }
 
     return result;
   },

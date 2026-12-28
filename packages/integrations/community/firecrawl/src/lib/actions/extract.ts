@@ -159,7 +159,10 @@ export const extract = createAction({
       body: body,
     });
 
-    const jobId = response.body.id;
+    const jobId = response.body?.id;
+    if (!jobId) {
+      throw new Error(`Extract job did not return a job ID: ${JSON.stringify(response.body)}`);
+    }
 
     // polling
     const timeoutSeconds = propsValue.timeout || 300;

@@ -257,7 +257,7 @@ export const crawl = createAction({
       body['limit'] = propsValue.limit;
     }
 
-    if (propsValue.prompt !== undefined) {
+    if (propsValue.prompt?.trim()) {
       body['prompt'] = propsValue.prompt
     }
 
@@ -305,7 +305,10 @@ export const crawl = createAction({
       body: body,
     });
 
-    const jobId = response.body.id;
+    const jobId = response.body?.id;
+    if (!jobId) {
+      throw new Error(`Crawl job did not return a job ID: ${JSON.stringify(response.body)}`);
+    }
 
     // polling
     const timeoutSeconds = propsValue.timeout || 300;

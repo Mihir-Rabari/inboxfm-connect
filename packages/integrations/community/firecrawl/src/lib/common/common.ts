@@ -21,7 +21,10 @@ export const forSimpleOutputFormat = (format: string): string => {
 
 // Download and save screenshot(s) - works for both single scrape and crawl results
 export async function downloadAndSaveScreenshot(screenshotTarget: any, context: any): Promise<void> {
-  const screenshotUrl = screenshotTarget.screenshot;
+  const screenshotUrl = screenshotTarget?.screenshot;
+  if (!screenshotUrl || typeof screenshotUrl !== 'string') {
+    return;
+  }
   const response = await httpClient.sendRequest({
     method: HttpMethod.GET,
     url: screenshotUrl,
@@ -90,6 +93,10 @@ export function forJsonOutputFormat(jsonExtractionConfig: any): any {
       isRequired: boolean;
     }>;
 
+    if (!Array.isArray(fields)) {
+      throw new Error('fields array is required.');
+    }
+
     const properties: Record<string, unknown> = {};
     const required: string[] =[];
 
@@ -134,7 +141,8 @@ export async function polling(
   timeoutSeconds: number,
   actionType: 'extract' | 'crawl'
 ): Promise<any> {
-  const maxAttempts = timeoutSeconds / 5;
+  const maxAttempts = Math.max(1, Math.ceil(timeoutSeconds / 5));
+  const actionLabel = `${actionType.charAt(0).toUpperCase()}${actionType.slice(1)}`;
 
   for (let attempt = 1; attempt <= maxAttempts ; attempt++) {
     await new Promise(resolve => setTimeout(resolve, POLLING_INTERVAL));
@@ -150,11 +158,11 @@ export async function polling(
     const jobStatus = statusResponse.body.status;
     if (jobStatus === 'completed') {
       return statusResponse.body;
-    } else if (jobStatus === 'failed') {
-        throw new Error(`${actionType.charAt(0).toUpperCase()}. job failed: ${JSON.stringify(statusResponse.body)}`);
+    } else if (jobStatus === 'failed' || jobStatus === 'cancelled') {
+      throw new Error(`${actionLabel} job ${jobStatus}: ${JSON.stringify(statusResponse.body)}`);
     }
   }
 
   // exit loop time out
-  throw new Error(`${actionType.charAt(0).toUpperCase()}. job timed out after ${timeoutSeconds} second(s)`);
+  throw new Error(`${actionLabel} job timed out after ${timeoutSeconds} second(s)`);
 }

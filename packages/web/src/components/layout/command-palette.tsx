@@ -9,6 +9,7 @@ import {
   Loader2,
   Radio,
   Settings,
+  Sparkles,
   Zap,
 } from 'lucide-react'
 import * as React from 'react'
@@ -324,6 +325,13 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           >
             <CalendarClock className="mr-2 h-4 w-4 text-muted-foreground" />
             <span>{t('Scheduled Tasks')}</span>
+          </CommandItem>
+          <CommandItem
+            onSelect={() => runCommand(() => navigate('/assistant'))}
+            className="cursor-pointer"
+          >
+            <Sparkles className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span>{t('Assistant & Live Mail')}</span>
           </CommandItem>
           <CommandItem
             onSelect={() => runCommand(() => navigate('/mcp'))}

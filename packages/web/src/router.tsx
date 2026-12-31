@@ -23,6 +23,7 @@ const NewScheduledTaskPage = lazy(() => import('./pages/automations/schedules-ne
 const ScheduledTaskDetailPage = lazy(() => import('./pages/automations/schedules-detail'))
 const EditScheduledTaskPage = lazy(() => import('./pages/automations/schedules-edit'))
 const ApiKeysPage = lazy(() => import('./pages/api-keys'))
+const AssistantPage = lazy(() => import('./pages/assistant'))
 const McpPage = lazy(() => import('./pages/mcp'))
 const ActivityPage = lazy(() => import('./pages/activity'))
 const ExecutionDetailPage = lazy(() => import('./pages/activity/detail'))
@@ -127,6 +128,10 @@ export const router = createBrowserRouter([
       {
         path: 'automations/schedules/:id/edit',
         element: withSuspense(EditScheduledTaskPage),
+      },
+      {
+        path: 'assistant',
+        element: withSuspense(AssistantPage),
       },
       {
         path: 'mcp',

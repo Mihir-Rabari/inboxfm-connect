@@ -13,6 +13,7 @@ import {
   Radio,
   RadioTower,
   Settings,
+  Sparkles,
   Sun,
   Zap,
 } from 'lucide-react'
@@ -60,6 +61,7 @@ const navGroups: NavGroup[] = [
   {
     label: 'AI & Tools',
     items: [
+      { title: 'Assistant', href: '/assistant', icon: Sparkles },
       { title: 'MCP Hub', href: '/mcp', icon: Bot },
     ],
   },

@@ -15,6 +15,7 @@ import { platformAnalyticsModule } from './analytics/platform-analytics.module'
 import { setPlatformOAuthService } from './app-connection/app-connection-service/oauth2'
 import { appConnectionModule } from './app-connection/app-connection.module'
 import { platformAppConnectionModule } from './app-connection/platform-app-connection.module'
+import { assistantModule } from './assistant/assistant.module'
 import { authenticationModule } from './authentication/authentication.module'
 import { connectApiKeyModule } from './connect-api-keys/connect-api-key.module'
 import { connectMcpModule } from './connect-mcp/connect-mcp.module'
@@ -217,6 +218,7 @@ export const setupApp = async (app: FastifyInstance): Promise<FastifyInstance> =
     // await app.register(triggerModule)
     await app.register(platformModule)
     await app.register(executeModule)
+    await app.register(assistantModule)
     // Original, non-ee Connect platform — available on every edition (see
     // connect-api-keys/, connect-oauth-apps/, connect-sessions/module.ts).
     await app.register(connectApiKeyModule)
